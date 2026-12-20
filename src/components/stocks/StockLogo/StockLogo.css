@@ -1,9 +1,9 @@
 .stock-logo {
-  border-radius: var(--radius-pill);
-  object-fit: cover;
+  border-radius: 0;
+  object-fit: contain;
   flex-shrink: 0;
-  background-color: var(--color-surface-muted);
-  border: 1px solid var(--color-border);
+  background-color: transparent;
+  border: 0;
 }
 
 .stock-logo--sm {
