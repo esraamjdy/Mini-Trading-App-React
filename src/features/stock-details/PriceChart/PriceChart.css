@@ -1,0 +1,17 @@
+.price-chart {
+  width: 100%;
+  min-height: 280px;
+}
+
+.price-chart--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+
+.price-chart__empty-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
