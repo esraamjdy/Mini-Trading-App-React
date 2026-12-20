@@ -17,6 +17,7 @@ function roundToTwo(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
+// Derive baseline previous close from initial snapshot so live ticks recalculate daily change accurately
 const PREVIOUS_CLOSES: Record<string, number> = Object.fromEntries(
   mockStocks.map((stock) => [stock.symbol, stock.price - stock.change]),
 );
@@ -32,8 +33,10 @@ export function LivePricesProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<SocketStatus>('connected');
   const [priceDirections, setPriceDirections] = useState<Record<string, PriceDirection>>({});
   const flashTimersRef = useRef<Record<string, number>>({});
+  const pricesRef = useRef<Record<string, number>>({ ...INITIAL_PRICES });
 
   useEffect(() => {
+    pricesRef.current = { ...INITIAL_PRICES };
     const socket = createMockPriceSocket(INITIAL_PRICES);
     const timers = flashTimersRef.current;
 
@@ -43,6 +46,14 @@ export function LivePricesProvider({ children }: { children: ReactNode }) {
         const updateMap = new Map(updates.map((u) => [u.symbol, u.price]));
         const nextDirections: Record<string, PriceDirection> = {};
 
+        updates.forEach(({ symbol, price }) => {
+          const prevPrice = pricesRef.current[symbol];
+          if (typeof prevPrice === 'number' && price !== prevPrice) {
+            nextDirections[symbol] = price > prevPrice ? 'up' : 'down';
+            pricesRef.current[symbol] = price;
+          }
+        });
+
         setStocks((prevStocks) =>
           prevStocks.map((stock) => {
             const nextPrice = updateMap.get(stock.symbol);
@@ -50,14 +61,12 @@ export function LivePricesProvider({ children }: { children: ReactNode }) {
               return stock;
             }
 
-            const direction: PriceDirection = nextPrice > stock.price ? 'up' : 'down';
-            nextDirections[stock.symbol] = direction;
-
             const prevClose = PREVIOUS_CLOSES[stock.symbol] ?? stock.price - stock.change;
             const change = roundToTwo(nextPrice - prevClose);
             const changePercent =
               prevClose > 0 ? roundToTwo((change / prevClose) * 100) : stock.changePercent;
 
+            // Replace the final point in place so the sparkline tracks live ticks without growing
             const nextSparkline =
               stock.sparkline.length > 0
                 ? [...stock.sparkline.slice(0, -1), nextPrice]

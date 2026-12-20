@@ -46,6 +46,7 @@ export function StockDetailsPage() {
   }
 
   const rawHistory = mockStockHistory[stock.symbol]?.[selectedRange] ?? [];
+  // Override the final point with the live price so the chart matches the current quote
   const history =
     rawHistory.length > 0
       ? [...rawHistory.slice(0, -1), { ...rawHistory[rawHistory.length - 1], price: stock.price }]

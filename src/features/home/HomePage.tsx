@@ -94,6 +94,7 @@ export function HomePage() {
   const rawChartData = featuredStock
     ? mockStockHistory[featuredStock.symbol]?.['1D'] ?? []
     : [];
+  // Keep the final 1D chart point synced with the simulated live price
   const chartData =
     featuredStock && rawChartData.length > 0
       ? [

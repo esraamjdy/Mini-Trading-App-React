@@ -27,6 +27,7 @@ function loadWatchlist(): string[] {
 
     const parsed: unknown = JSON.parse(raw);
 
+    // Support both legacy plain string[] and current { symbols: string[] } storage formats
     if (Array.isArray(parsed)) {
       return normalizeSymbols(parsed);
     }

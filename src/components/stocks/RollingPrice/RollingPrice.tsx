@@ -30,6 +30,7 @@ export function RollingPrice({
     <span className={`rolling-price ${className}`.trim()} aria-label={formatted}>
       {chars.map((char, index) => {
         const isDigit = char >= '0' && char <= '9';
+        // Key slots from the right so digit positions stay aligned across magnitude changes (e.g. $99.99 -> $100.00)
         const posFromRight = chars.length - 1 - index;
         const prevIndex = prevChars.length - 1 - posFromRight;
         const prevChar = prevIndex >= 0 ? prevChars[prevIndex] : '';

@@ -54,6 +54,7 @@ export function createMockPriceSocket(initialPrices: Record<string, number>) {
         if (typeof prevPrice !== 'number') return;
 
         const changeRatio = (Math.random() * 2 - 1) * MAX_TICK_PERCENT;
+        // Clamp to $0.01 to avoid zero/negative prices, and emit only when the rounded value changes
         const nextPrice = Math.max(0.01, roundToTwo(prevPrice * (1 + changeRatio)));
 
         if (nextPrice !== prevPrice) {
