@@ -107,7 +107,8 @@ export function HomePage() {
     <section className="home-page">
       <header className="home-welcome">
         <div className="home-welcome__content">
-          <h1>Explore the markets today..</h1>
+          <h1>Watch the market.</h1>
+          <p>Make your next move.</p>
         </div>
 
       </header>

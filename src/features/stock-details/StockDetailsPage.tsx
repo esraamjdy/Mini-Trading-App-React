@@ -65,9 +65,21 @@ export function StockDetailsPage() {
       }
     });
   }
+  const selectedSeriesFirstPrice = stockHistories?.[selectedRange]?.[0]?.price;
+  const hasRangeBaseline =
+    selectedRange !== '1D' &&
+    typeof selectedSeriesFirstPrice === 'number' &&
+    selectedSeriesFirstPrice > 0;
+  const displayedChange = hasRangeBaseline
+    ? stock.price - selectedSeriesFirstPrice
+    : stock.change;
+  const displayedChangePercent = hasRangeBaseline
+    ? ((stock.price - selectedSeriesFirstPrice) / selectedSeriesFirstPrice) * 100
+    : stock.changePercent;
+
   const priceDirection = priceDirections[stock.symbol] ?? null;
-  const isPositive = stock.change > 0;
-  const isNegative = stock.change < 0;
+  const isPositive = displayedChange > 0;
+  const isNegative = displayedChange < 0;
   const changeSign = isPositive ? '+' : '';
   const changeClass = isPositive
     ? 'stock-details__change--positive'
@@ -130,7 +142,7 @@ export function StockDetailsPage() {
               />
               <span className={`stock-details__change ${changeClass}`}>
                 {changeSign}
-                {formatPrice(stock.change)} ({formatPercent(stock.changePercent)})
+                {formatPrice(displayedChange)} ({formatPercent(displayedChangePercent)})
               </span>
             </div>
           </div>

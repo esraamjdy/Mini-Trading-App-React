@@ -31,7 +31,7 @@ export function PriceChart({ data, isPositive }: PriceChartProps) {
   return (
     <div className="price-chart">
       <ResponsiveContainer width="100%" height={280}>
-        <AreaChart data={data} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
+        <AreaChart data={data} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} />
           <XAxis
             dataKey="timestamp"

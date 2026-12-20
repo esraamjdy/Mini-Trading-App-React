@@ -30,18 +30,21 @@
 }
 
 .home-welcome h1 {
-  margin: var(--space-3) 0;
+  margin: var(--space-3) 0 var(--space-1);
   color: var(--color-text-primary);
   font-size: clamp(30px, 4vw, 42px);
   font-weight: 700;
   letter-spacing: -1.5px;
+  line-height: 1.15;
 }
 
 .home-welcome p {
   max-width: 460px;
   color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  line-height: 1.7;
+  font-size: clamp(15px, 1.6vw, 18px);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  line-height: 1.25;
 }
 
 .home-arrow-circle {
