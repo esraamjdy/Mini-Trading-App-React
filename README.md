@@ -2,6 +2,8 @@
 
 A frontend stock-tracking and mini trading interface built with React, TypeScript, and Vite. It lets users browse mock stocks, inspect historical price charts, manage a watchlist, and see simulated live price updates.
 
+**Live Demo:** https://mini-trading-app-react.vercel.app/
+
 ## Features
 
 - Home dashboard
