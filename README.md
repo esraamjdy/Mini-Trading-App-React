@@ -68,8 +68,6 @@ npm test
 ```text
 .
 ├── .agents/              # Project rules and skills
-├── prompts/              # Prompt log
-│   └── prompts.md
 ├── screenshots/          # Application screenshots
 ├── src/
 │   ├── app/              # App root and routing
@@ -89,7 +87,8 @@ npm test
 │   ├── types/            # Shared TypeScript types
 │   ├── utils/            # Formatting helpers and tests
 │   └── main.tsx          # Entry point
-├── AI_WORKFLOW.md        # AI-assisted workflow documentation
+├── WORKFLOW.md           # Development workflow documentation
+├── PROMPTS.md            # Prompt log
 ├── index.html
 ├── package.json
 ├── tsconfig.json
@@ -120,4 +119,4 @@ All stock data and historical series are mocked locally in `src/data/`. Live pri
 
 ## AI-Assisted Development
 
-This repository includes documentation of the AI-assisted workflow used during development in `AI_WORKFLOW.md`, along with a prompt log in `prompts/prompts.md`.
+This repository includes documentation of the development workflow in `WORKFLOW.md`, along with a prompt log in `PROMPTS.md`.
