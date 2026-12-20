@@ -57,12 +57,6 @@ Build for production:
 npm run build
 ```
 
-Preview the production build:
-
-```bash
-npm run preview
-```
-
 Run tests:
 
 ```bash
