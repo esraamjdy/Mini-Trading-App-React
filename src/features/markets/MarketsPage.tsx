@@ -6,18 +6,17 @@ import { StockList } from '@/components/stocks/StockList/StockList';
 import { useLivePrices } from '@/hooks/useLivePrices';
 import './MarketsPage.css';
 
-type SortField = 'symbol' | 'price' | 'changePercent';
+type SortField = 'name' | 'price';
 type SortDirection = 'asc' | 'desc';
 
 const SORT_OPTIONS: { field: SortField; label: string }[] = [
-  { field: 'symbol', label: 'Symbol' },
+  { field: 'name', label: 'Name' },
   { field: 'price', label: 'Price' },
-  { field: 'changePercent', label: '24h Change' },
 ];
 
 export function MarketsPage() {
   const { stocks } = useLivePrices();
-  const [sortField, setSortField] = useState<SortField>('symbol');
+  const [sortField, setSortField] = useState<SortField>('name');
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
 
   const handleSort = (field: SortField) => {
@@ -25,14 +24,14 @@ export function MarketsPage() {
       setSortDirection((prev) => (prev === 'asc' ? 'desc' : 'asc'));
     } else {
       setSortField(field);
-      setSortDirection(field === 'symbol' ? 'asc' : 'desc');
+      setSortDirection(field === 'name' ? 'asc' : 'desc');
     }
   };
 
   const sortedStocks = [...stocks].sort((a, b) => {
     const multiplier = sortDirection === 'asc' ? 1 : -1;
-    if (sortField === 'symbol') {
-      return a.symbol.localeCompare(b.symbol) * multiplier;
+    if (sortField === 'name') {
+      return a.name.localeCompare(b.name) * multiplier;
     }
     return (a[sortField] - b[sortField]) * multiplier;
   });

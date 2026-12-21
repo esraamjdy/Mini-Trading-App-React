@@ -68,7 +68,7 @@
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   font-size: var(--font-size-xs);
-  min-width: 280px;
+  width: 340px;
   appearance: none;
   transition: none;
 }
@@ -114,16 +114,16 @@
 
 .topbar__search-dropdown {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 10px);
   right: 0;
   width: 340px;
-  max-height: 320px;
+  max-height: 340px;
   overflow-y: auto;
   background-color: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  padding: var(--space-1);
+  padding: var(--space-2);
   z-index: 50;
 }
 
@@ -133,10 +133,14 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
   text-align: left;
   transition: background-color var(--transition-fast);
+}
+
+.topbar__search-item + .topbar__search-item {
+  margin-top: 2px;
 }
 
 .topbar__search-item:hover {
@@ -199,10 +203,11 @@
 
 @media (max-width: 768px) {
   .topbar__search {
+    width: min(320px, calc(100vw - 80px));
     min-width: 180px;
   }
 
   .topbar__search-dropdown {
-    width: min(320px, calc(100vw - 32px));
+    width: min(320px, calc(100vw - 80px));
   }
 }
